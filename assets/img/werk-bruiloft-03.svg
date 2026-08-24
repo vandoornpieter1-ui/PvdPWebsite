@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="Bruiloft">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F3E7DC"/>
+      <stop offset="55%" stop-color="#C9A98F"/>
+      <stop offset="100%" stop-color="#8E6B52"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="90"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="1000" fill="url(#g)"/>
+  <ellipse cx="796" cy="612" rx="339" ry="250" fill="#F3E7DC" opacity="0.41" filter="url(#soft)"/><ellipse cx="154" cy="453" rx="389" ry="329" fill="#C9A98F" opacity="0.33" filter="url(#soft)"/><ellipse cx="912" cy="603" rx="230" ry="149" fill="#8E6B52" opacity="0.55" filter="url(#soft)"/><ellipse cx="736" cy="310" rx="387" ry="419" fill="#F3E7DC" opacity="0.43" filter="url(#soft)"/>
+  <rect width="1000" height="1000" filter="url(#grain)" opacity="0.11" style="mix-blend-mode:overlay"/>
+  <g opacity="0.5" fill="#1B1E22" font-family="'Space Grotesk','Archivo',system-ui,sans-serif">
+    <text x="500" y="500" font-size="45" font-weight="600" letter-spacing="8.1" text-anchor="middle">BRUILOFT</text>
+    <text x="500" y="576" font-size="28" font-weight="400" letter-spacing="3.4" text-anchor="middle" opacity="0.8">vervang door je eigen foto</text>
+  </g>
+  <g opacity="0.30" stroke="#1B1E22" stroke-width="4.0" fill="none">
+    <path d="M60 120 v-60 h60"/>
+    <path d="M940 880 v60 h-60"/>
+  </g>
+</svg>

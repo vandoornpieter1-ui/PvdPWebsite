@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" role="img" aria-label="Hero-beeld">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3A424C"/>
+      <stop offset="55%" stop-color="#1C2229"/>
+      <stop offset="100%" stop-color="#0B0E12"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="97"/>
+    </filter>
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#g)"/>
+  <ellipse cx="732" cy="853" rx="503" ry="320" fill="#3A424C" opacity="0.28" filter="url(#soft)"/><ellipse cx="1384" cy="442" rx="288" ry="200" fill="#1C2229" opacity="0.37" filter="url(#soft)"/><ellipse cx="1504" cy="913" rx="401" ry="271" fill="#0B0E12" opacity="0.59" filter="url(#soft)"/><ellipse cx="1782" cy="870" rx="451" ry="355" fill="#3A424C" opacity="0.56" filter="url(#soft)"/>
+  <rect width="1920" height="1080" filter="url(#grain)" opacity="0.11" style="mix-blend-mode:overlay"/>
+  <g opacity="0.62" fill="#FFFFFF" font-family="'Space Grotesk','Archivo',system-ui,sans-serif">
+    <text x="960" y="540" font-size="49" font-weight="600" letter-spacing="8.8" text-anchor="middle">HERO-BEELD</text>
+    <text x="960" y="623" font-size="30" font-weight="400" letter-spacing="3.6" text-anchor="middle" opacity="0.8">vervang door je eigen foto</text>
+  </g>
+  <g opacity="0.30" stroke="#FFFFFF" stroke-width="4.3" fill="none">
+    <path d="M115 130 v-65 h65"/>
+    <path d="M1805 950 v65 h-65"/>
+  </g>
+</svg>
