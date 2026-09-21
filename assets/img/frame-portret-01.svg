@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Portret bij raamlicht">
+  <defs>
+    <radialGradient id="k" cx="0.220" cy="0.280" r="0.85">
+      <stop offset="0%" stop-color="#EFD6BA" stop-opacity="0.78"/>
+      <stop offset="38%" stop-color="#83593F" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#160F0D" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="v" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="50%" stop-color="#160F0D" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#160F0D" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="42"/></filter>
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="900" height="1200" fill="#160F0D"/>
+  <rect width="900" height="1200" fill="url(#k)"/>
+  <g>
+    <rect x="0" y="745" width="900" height="455" fill="#160F0D" opacity="0.55"/>
+    <ellipse cx="208" cy="270" rx="292" ry="369" fill="#83593F" opacity="0.26" filter="url(#b)"/>
+    <ellipse cx="498" cy="387" rx="263" ry="368" fill="#83593F" opacity="0.27" filter="url(#b)"/>
+    <ellipse cx="595" cy="633" rx="215" ry="257" fill="#83593F" opacity="0.18" filter="url(#b)"/>
+    <rect x="468" y="226" width="108" height="519" rx="49" fill="#160F0D" opacity="0.58" filter="url(#b)"/>
+    <circle cx="522" cy="273" r="45" fill="#160F0D" opacity="0.58" filter="url(#b)"/>
+    <rect x="505" y="226" width="17" height="446" rx="9" fill="#EFD6BA" opacity="0.28" filter="url(#b)"/>
+    <ellipse cx="198" cy="336" rx="180" ry="204" fill="#EFD6BA" opacity="0.32" filter="url(#b)"/>
+  </g>
+  <rect width="900" height="1200" fill="url(#v)"/>
+  <rect width="900" height="1200" filter="url(#g)" opacity="0.13" style="mix-blend-mode:overlay"/>
+</svg>

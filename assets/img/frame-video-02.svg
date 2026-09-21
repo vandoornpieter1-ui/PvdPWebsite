@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Filmstill van publiek in de avond">
+  <defs>
+    <radialGradient id="k" cx="0.300" cy="0.340" r="0.85">
+      <stop offset="0%" stop-color="#D8C5A8" stop-opacity="0.78"/>
+      <stop offset="38%" stop-color="#4A4443" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#0F0D0D" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="v" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="50%" stop-color="#0F0D0D" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#0F0D0D" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="56"/></filter>
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="#0F0D0D"/>
+  <rect width="1600" height="900" fill="url(#k)"/>
+  <g>
+    <rect x="0" y="645" width="1600" height="255" fill="#0F0D0D" opacity="0.55"/>
+    <ellipse cx="87" cy="429" rx="395" ry="348" fill="#4A4443" opacity="0.22" filter="url(#b)"/>
+    <ellipse cx="1471" cy="199" rx="542" ry="244" fill="#4A4443" opacity="0.19" filter="url(#b)"/>
+    <ellipse cx="554" cy="390" rx="266" ry="239" fill="#4A4443" opacity="0.16" filter="url(#b)"/>
+    <rect x="480" y="191" width="191" height="454" rx="86" fill="#0F0D0D" opacity="0.58" filter="url(#b)"/>
+    <circle cx="576" cy="232" r="80" fill="#0F0D0D" opacity="0.58" filter="url(#b)"/>
+    <rect x="545" y="191" width="31" height="391" rx="15" fill="#D8C5A8" opacity="0.28" filter="url(#b)"/>
+    <ellipse cx="480" cy="306" rx="320" ry="153" fill="#D8C5A8" opacity="0.32" filter="url(#b)"/>
+  </g>
+  <rect width="1600" height="900" fill="url(#v)"/>
+  <rect width="1600" height="900" filter="url(#g)" opacity="0.13" style="mix-blend-mode:overlay"/>
+</svg>

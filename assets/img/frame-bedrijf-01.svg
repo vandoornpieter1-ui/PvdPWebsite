@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Monteur in een werkplaats">
+  <defs>
+    <radialGradient id="k" cx="0.200" cy="0.180" r="0.85">
+      <stop offset="0%" stop-color="#CBD2C9" stop-opacity="0.78"/>
+      <stop offset="38%" stop-color="#465A59" stop-opacity="0.50"/>
+      <stop offset="100%" stop-color="#121618" stop-opacity="1"/>
+    </radialGradient>
+    <radialGradient id="v" cx="0.5" cy="0.5" r="0.72">
+      <stop offset="50%" stop-color="#121618" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#121618" stop-opacity="0.75"/>
+    </radialGradient>
+    <filter id="b" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="42"/></filter>
+    <filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  </defs>
+  <rect width="1200" height="900" fill="#121618"/>
+  <rect width="1200" height="900" fill="url(#k)"/>
+  <g>
+    <rect x="0" y="506" width="1200" height="394" fill="#121618" opacity="0.55"/>
+    <ellipse cx="135" cy="294" rx="340" ry="189" fill="#465A59" opacity="0.18" filter="url(#b)"/>
+    <ellipse cx="278" cy="442" rx="224" ry="309" fill="#465A59" opacity="0.25" filter="url(#b)"/>
+    <ellipse cx="164" cy="352" rx="289" ry="244" fill="#465A59" opacity="0.30" filter="url(#b)"/>
+    <rect x="362" y="159" width="141" height="347" rx="63" fill="#121618" opacity="0.58" filter="url(#b)"/>
+    <circle cx="432" cy="190" r="59" fill="#121618" opacity="0.58" filter="url(#b)"/>
+    <rect x="410" y="159" width="22" height="298" rx="11" fill="#CBD2C9" opacity="0.28" filter="url(#b)"/>
+    <ellipse cx="240" cy="162" rx="240" ry="153" fill="#CBD2C9" opacity="0.32" filter="url(#b)"/>
+  </g>
+  <rect width="1200" height="900" fill="url(#v)"/>
+  <rect width="1200" height="900" filter="url(#g)" opacity="0.13" style="mix-blend-mode:overlay"/>
+</svg>

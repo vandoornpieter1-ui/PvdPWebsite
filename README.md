@@ -1,90 +1,102 @@
-# Pieter van Doorn — foto, video & web
+# Pieter van Doorn Producties — onepager
 
-Statische website voor Pieter van Doorn, foto- en videograaf uit Best die ook websites bouwt.
-Geen build-stap, geen dependencies: pure HTML, CSS en JavaScript.
-
-## Pagina's
-
-| Pagina | Bestand | Inhoud |
-| --- | --- | --- |
-| Home | `index.html` | Grote hero met tekst eroverheen, diensten, uitgelicht werk, werkwijze, over-mij-teaser, tarieven-teaser, reviews, CTA |
-| Werk | `werk.html` | Portfolio met filters per categorie en een lightbox |
-| Over mij | `over-mij.html` | Verhaal, uitgangspunten, feiten, uitrusting en tijdlijn |
-| Tarieven | `tarieven.html` | Pakketten per discipline (tabs), losse opties, voorwaarden en FAQ |
-| Contact | `contact.html` | Contactgegevens en formulier |
-
-## Lokaal bekijken
+Eén statische pagina (`index.html`) voor het foto- en videowerk van Pieter van Doorn.
+Geen build-stap, geen dependencies: HTML, CSS en JS in één bestand, plus losse beelden.
 
 ```bash
-python3 -m http.server 8000
-# open http://localhost:8000
+python3 -m http.server 8000   # open http://localhost:8000
 ```
 
-Of open `index.html` gewoon in je browser.
+## Opbouw van de pagina
 
-## Structuur
+De volgorde volgt de vragen die een bezoeker in zijn hoofd heeft, in die volgorde:
 
-```
-.
-├── index.html, werk.html, over-mij.html, tarieven.html, contact.html
-├── css/style.css      # design tokens + alle styling
-├── js/main.js         # navigatie, filters, lightbox, tabs, FAQ, formulier
-└── assets/
-    ├── favicon.svg
-    └── img/           # tijdelijke placeholder-beelden (SVG)
-```
+| # | Sectie | Beantwoordt |
+| --- | --- | --- |
+| 1 | Hero | Wie ben je, wat doe je, wat kan ik nu doen |
+| 2 | Contactsheet | Is dit het soort beeld dat ik zoek? (filter per opdrachtsoort) |
+| 3 | Wat ik maak | Doe je mijn type opdracht? |
+| 4 | Over Pieter | Wil ik een dag met deze persoon optrekken? |
+| 5 | Hoe het gaat | Wat gebeurt er als ik ja zeg? |
+| 6 | Wat het kost | Kan ik dit betalen? |
+| 7 | Vragen | Mijn laatste twijfel |
+| 8 | Contact | Aanvraag versturen |
+
+De hoofd-CTA (*Plan een kennismaking*) staat in de header, in de hero, bij elk
+tariefpakket en onderaan — steeds met hetzelfde label, en op elk schermformaat
+(375 t/m 1440px) zichtbaar zonder te scrollen.
 
 ## Design
 
-- **Kleur** — warm off-white (`#FBFAF8`) en zand (`#F2EDE5`) als basis, inkt (`#14161A`) voor tekst,
-  diep petrol (`#0F6F63`) als accent en `#0E1013` voor de donkere secties. Alle waarden staan als
-  CSS-variabelen bovenin `css/style.css`.
-- **Typografie** — Space Grotesk voor koppen, Archivo voor lopende tekst (Google Fonts).
-- **Toegankelijkheid** — skip-link, zichtbare focus, contrast ≥ 4.5:1, tikdoelen ≥ 44px,
-  `prefers-reduced-motion` wordt gerespecteerd, lightbox en tabs zijn met het toetsenbord te bedienen.
-- **Responsive** — getest op 375, 768, 1024 en 1440px.
+- **Toonverloop** — donker (hero, werk) → papier (over, werkwijze, tarieven, vragen)
+  → donker (contact). Het lichte deel staat precies waar mensen lezen en beslissen.
+- **Kleur** — `#14100E` warm donker, `#F4EFE7` bot, `#F2A63B` tungsten (alleen CTA's),
+  `#E6E2D8` papier, `#1B1815` inkt, `#4A6361` slate. Alles als CSS-variabele bovenin `<style>`.
+- **Typografie** — Fraunces (koppen, variabel met SOFT/WONK) + Schibsted Grotesk (tekst),
+  beide via Google Fonts met een fallback-stack.
+- **Signature** — de contactsheet: beelden op een vel met een genummerde filmrand, en een
+  vetpotloodring die over een beeld heen getrokken wordt als je erover gaat. Twee beelden
+  staan permanent aangekruist als "selectie".
+- **Motion** — GSAP (cdnjs, vastgezet op 3.12.5). Eén georkestreerd moment: de belichting
+  van de hero. Verder alleen een ingetogen stagger op de contactsheet en de tarieven.
+  Alles zit in `gsap.matchMedia()`, dus bij `prefers-reduced-motion` draait er niets en
+  blijft alle inhoud zichtbaar. Zonder JS werkt de pagina ook gewoon.
 
-## Nog invullen (placeholders)
+## Getest
 
-Alles hieronder is voorbeeldinhoud. Vervang het voordat de site live gaat:
+Headless Chromium op 375 / 768 / 1440px: 0 errors. Gecontroleerd: geen horizontale
+overflow, contrast ≥ 4.5:1, tikdoelen ≥ 44px, zichtbare focus, koppenvolgorde,
+toegankelijke namen op alle knoppen en links.
 
-1. **Beelden** — `assets/img/*.svg` zijn tijdelijke placeholders. Zet er eigen foto's voor in de plaats
-   (bij voorkeur `.webp`, ca. 1600–2000px breed) en pas de `src`, `alt`, `width` en `height` aan.
-   In `werk.html` staat per tegel ook `data-full` (het beeld in de lightbox) en `data-title`/`data-meta`.
-2. **Contactgegevens** — `hallo@pietervandoorn.nl` en `06 12 34 56 78` staan in de footer van elke
-   pagina, in `contact.html` en in `js/main.js`. Ook de social-links (`href="#"`) moeten nog gevuld.
-3. **Reviews** — de drie citaten op de homepage zijn voorbeeldteksten met "Klantnaam" als bron.
-   Vervang ze door echte reviews, of haal de sectie weg.
-4. **Cijfers en tijdlijn** — de statistieken in de hero (10 jaar, 250+ reportages, 40+ websites), de
-   uitrusting en de jaartallen in de tijdlijn op `over-mij.html` zijn aannames.
-5. **Tarieven** — de bedragen in `tarieven.html` (en de teaser op de homepage) zijn marktconforme
-   voorbeelden, geen vastgestelde prijzen.
-6. **Bedrijfsgegevens** — KvK- en btw-nummer, algemene voorwaarden en een privacyverklaring staan er
-   nog niet in; die horen in de footer thuis.
-7. **Domein** — de `canonical`- en `og:`-tags verwijzen naar `https://www.pietervandoorn.nl/`.
+Functioneel getest: filters, lightbox (openen, Escape, focus terug naar de tegel),
+formuliervalidatie, mobiel menu, `prefers-reduced-motion` en de pagina zonder JavaScript.
 
-## Contactformulier aansluiten
+## ⚠ Dit moet je nog vervangen voordat de site live gaat
 
-Het formulier valideert nu alleen in de browser en verstuurt nog niets. Kies één van deze opties:
+1. **Alle beelden.** `assets/img/*.svg` zijn plaatshouders — abstracte composities in de
+   juiste kleuren, geen foto's. Zet er je eigen werk voor in de plaats (`.webp`, ca.
+   1600–2000px breed) en pas per tegel `src`, `alt`, `width`, `height` en `data-full` aan
+   (`data-full` is het beeld dat de lightbox groot laat zien). Ook `pieter.svg` en
+   `hero-frame.svg`. De `alt`-teksten beschrijven nu een bedachte foto: herschrijf ze naar
+   wat er écht op staat.
+2. **Titels bij de beelden.** `data-title` en `data-meta` (en de naam in de tegel) zijn
+   verzonnen opdrachten — Nina & Joost, Landgoed Velder, enzovoort. Vervang door echte.
+3. **Tarieven.** €295 / €1.450 / €695 zijn marktconforme voorbeelden, geen vastgestelde
+   prijzen. Zet je eigen bedragen erin, ook de €895 voor film en de €0,29 per kilometer.
+4. **Leveringsbeloftes.** 450–700 foto's, voorproefje binnen 48 uur, galerij binnen drie
+   weken, films binnen vier, aanbetaling 25%: aannames. Zet ze gelijk aan wat je echt doet
+   — ze staan zowel bij *Wat ik maak*, *Hoe het gaat*, de tarieven als in de FAQ.
+5. **Contactgegevens.** `hallo@pietervandoornproducties.nl` en `06 12 34 56 78` staan in de
+   contactsectie. De social-links in de footer wijzen nog naar de homepages van Instagram
+   en Vimeo.
+6. **"Nog drie data vrij in het najaar"** in de hero — alleen laten staan als het klopt.
+7. **Reviews.** Er staan er geen op de pagina, omdat ik ze niet voor je ga verzinnen. In de
+   HTML staat vlak boven de contactsectie een uitgecommentarieerd blok klaar: zet er drie
+   echte citaten in (met naam en opdracht) en haal de comment-tags weg. Van alles op deze
+   lijst levert dit meestal de meeste extra aanvragen op.
+8. **Bedrijfsgegevens.** KvK, btw-nummer, algemene voorwaarden en privacyverklaring
+   ontbreken nog; die horen in de footer.
+9. **Domein.** De `canonical`- en `og:`-tags wijzen naar
+   `https://www.pietervandoornproducties.nl/`.
 
-- **Formspree / Formsubmit / Basin** — zet `action="https://formspree.io/f/JOUW_ID"` en `method="post"`
-  op het `<form>`-element en verwijder `novalidate` als je op de browservalidatie wil leunen.
-- **Eigen backend** — vervang in `js/main.js` (blok "Contactformulier") de succesmelding door een
+## Het formulier aansluiten
+
+Het formulier valideert nu alleen in de browser en verstuurt nog niets. Kies er één:
+
+- **Formspree / Formsubmit / Basin** — zet `action="https://formspree.io/f/JOUW_ID"` en
+  `method="post"` op het `<form>`-element.
+- **Eigen backend** — vervang in het blok *contactformulier* de succesmelding door een
   `fetch()` naar je eigen endpoint.
-- **Mailto** — snelste tussenoplossing: `action="mailto:hallo@pietervandoorn.nl" method="post"
-  enctype="text/plain"`.
+- **Mailto** — snelste tussenoplossing, maar opent de mailclient van de bezoeker.
 
 ## Publiceren
 
-De site is statisch en werkt op elke host. Via GitHub Pages: repo-instellingen → *Pages* →
-branch selecteren, map `/ (root)`. Bij een eigen domein: `CNAME`-bestand toevoegen met het domein.
+Statisch, werkt op elke host. Via GitHub Pages: repo-instellingen → *Pages* → branch
+kiezen, map `/ (root)`. Eigen domein: een `CNAME`-bestand met het domein erin.
 
-## Design-skills
+## Oude pagina's
 
-De opzet van deze site is gemaakt met twee skills uit
-[`ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) (MIT), die in
-`.claude/skills/` staan:
-
-- `ui-ux-pro-max` — doorzoekbare database met stijlen, kleurpaletten, fontcombinaties en UX-richtlijnen.
-  Gebruik: `python3 .claude/skills/ui-ux-pro-max/scripts/search.py "portfolio fotografie" --design-system`
-- `ui-styling` — shadcn/ui, Tailwind en visuele designpatronen.
+`werk.html`, `over-mij.html`, `tarieven.html` en `contact.html` zijn de vorige
+meerdere-pagina-versie, met `css/style.css` en `js/main.js`. Ze staan er nog en werken op
+zichzelf, maar er linkt niets meer naartoe. Weggooien kan zonder gevolgen voor de
+onepager — zeg het als je dat wil, dan ruim ik ze op.

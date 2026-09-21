@@ -3,473 +3,1197 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pieter van Doorn — Foto- en videograaf uit Best</title>
-<meta name="description" content="Pieter van Doorn is foto- en videograaf uit Best. Sfeervolle reportages voor bruiloften, bedrijven en portretten — én websites die het werk laten spreken.">
-<meta name="theme-color" content="#0F6F63">
-<link rel="canonical" href="https://www.pietervandoorn.nl/">
+<title>Pieter van Doorn Producties — Foto &amp; video uit Best</title>
+<meta name="description" content="Pieter van Doorn Producties maakt foto en film voor bruiloften, bedrijven en portretten. Vanuit Best, in heel Nederland. Bekijk het werk, de tarieven en plan een vrijblijvende kennismaking.">
+<meta name="theme-color" content="#14100E">
+<link rel="canonical" href="https://www.pietervandoornproducties.nl/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Pieter van Doorn — Foto- en videograaf uit Best">
-<meta property="og:description" content="Foto, video en websites uit Best. Beeld dat blijft hangen.">
-<meta property="og:image" content="assets/img/hero.svg">
+<meta property="og:title" content="Pieter van Doorn Producties — Foto &amp; video uit Best">
+<meta property="og:description" content="Beeld met een verhaal eronder. Foto en film voor bruiloften, bedrijven en portretten.">
+<meta property="og:image" content="assets/img/hero-frame.svg">
 <meta property="og:locale" content="nl_NL">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:SOFT,WONK,opsz,wght@0..100,0..1,9..144,400..700&family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   1. TOKENS
+   ============================================================ */
+:root{
+  /* dark half — a darkroom: warm, not blue-black */
+  --void:#14100E;
+  --room:#201A16;
+  --room-2:#2B231D;
+  --bone:#F4EFE7;
+  --ash:#A39588;
+  /* the light */
+  --tungsten:#F2A63B;
+  --tungsten-deep:#C97F1E;
+  /* light half — washed fibre print paper */
+  --paper:#E6E2D8;
+  --paper-2:#DBD6CA;
+  --ink:#1B1815;
+  --ink-soft:#54504A;
+  --slate:#4A6361;
+
+  --line-dark:rgba(244,239,231,.15);
+  --line-light:rgba(27,24,21,.18);
+
+  --u:8px;
+  --gutter:clamp(20px, 5vw, 64px);
+  --maxw:1280px;
+
+  /* radius tied to hierarchy: prints are crisp, panels are soft */
+  --r-frame:2px;
+  --r-btn:3px;
+  --r-panel:12px;
+  --r-pill:999px;
+
+  /* 1.333 scale */
+  --fs-xs:.8125rem;
+  --fs-sm:.9375rem;
+  --fs-base:1.0625rem;
+  --fs-md:1.25rem;
+  --fs-lg:clamp(1.35rem, 1.1rem + 1.1vw, 1.75rem);
+  --fs-xl:clamp(1.8rem, 1.3rem + 2.2vw, 2.9rem);
+  --fs-2xl:clamp(2.4rem, 1.5rem + 4vw, 4.4rem);
+  --fs-hero:clamp(2.3rem, 1.05rem + 5.5vw, 5.4rem);
+
+  --sans:"Schibsted Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --serif:"Fraunces", Georgia, "Times New Roman", serif;
+
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--void);
+  color:var(--bone);
+  font-family:var(--sans);
+  font-size:var(--fs-base);
+  line-height:1.65;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  font-variation-settings:"SOFT" 28,"WONK" 1;
+  font-weight:600;
+  line-height:1.04;
+  letter-spacing:-.018em;
+  margin:0;
+  text-wrap:balance;
+}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+a{color:inherit}
+
+:focus-visible{
+  outline:2px solid var(--tungsten);
+  outline-offset:3px;
+  border-radius:var(--r-btn);
+}
+
+.skip-link{
+  position:absolute;left:var(--gutter);top:-100px;z-index:200;
+  background:var(--tungsten);color:var(--void);
+  padding:12px 20px;border-radius:var(--r-btn);font-weight:700;
+  transition:top .2s var(--ease);
+}
+.skip-link:focus{top:12px}
+
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gutter)}
+
+/* tonal grounds — the page runs dark, opens to paper where people read
+   and decide, then closes dark again */
+.ground-dark{background:var(--void);color:var(--bone);position:relative}
+.ground-paper{background:var(--paper);color:var(--ink)}
+
+/* film grain, dark half only */
+.ground-dark::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+  opacity:.05;mix-blend-mode:overlay;
+}
+.ground-dark > *{position:relative;z-index:1}
+
+.section{padding-block:clamp(56px,9vw,128px)}
+.section-tight{padding-block:clamp(40px,6vw,88px)}
+
+/* ============================================================
+   3. TYPE HELPERS
+   ============================================================ */
+.display{font-size:var(--fs-2xl)}
+.lead{font-size:var(--fs-lg);line-height:1.45;color:var(--ash);max-width:56ch}
+.ground-paper .lead{color:var(--ink-soft)}
+.muted{color:var(--ash)}
+.ground-paper .muted{color:var(--ink-soft)}
+.measure{max-width:62ch}
+
+/* section heading: a serif title with a hairline that runs to the edge */
+.s-head{display:grid;gap:calc(var(--u)*2);margin-bottom:calc(var(--u)*6)}
+.s-head h2{font-size:var(--fs-xl)}
+.s-rule{height:1px;background:var(--line-dark);margin-top:calc(var(--u)*2)}
+.ground-paper .s-rule{background:var(--line-light)}
+
+/* ============================================================
+   4. BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:52px;padding:0 26px;
+  font-family:var(--sans);font-size:var(--fs-sm);font-weight:700;
+  letter-spacing:.005em;text-decoration:none;cursor:pointer;
+  border-radius:var(--r-btn);border:1px solid transparent;
+  transition:background-color .18s var(--ease),color .18s var(--ease),
+             border-color .18s var(--ease),transform .18s var(--ease);
+}
+.btn:active{transform:translateY(1px)}
+.btn-key{background:var(--tungsten);color:var(--void);box-shadow:0 0 0 0 rgba(242,166,59,.5)}
+.btn-key:hover{background:#FFBE5C}
+.btn-line{background:transparent;color:var(--bone);border-color:var(--line-dark)}
+.btn-line:hover{border-color:var(--bone);background:rgba(244,239,231,.06)}
+.ground-paper .btn-line{color:var(--ink);border-color:var(--line-light)}
+.ground-paper .btn-line:hover{border-color:var(--ink);background:rgba(27,24,21,.05)}
+
+/* ============================================================
+   5. HEADER
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(20,16,14,.86);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line-dark);
+}
+.header-in{
+  display:flex;align-items:center;gap:calc(var(--u)*3);
+  min-height:68px;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;text-decoration:none;
+  margin-right:auto;min-width:0;min-height:44px;
+}
+.brand-mark{
+  flex:none;width:34px;height:34px;border-radius:var(--r-frame);
+  border:2px solid var(--tungsten);
+  display:grid;place-items:center;
+}
+.brand-mark span{width:12px;height:12px;border-radius:50%;border:2px solid var(--tungsten)}
+.brand-name{
+  font-family:var(--serif);font-weight:600;font-size:1.02rem;
+  line-height:1.15;letter-spacing:-.01em;min-width:0;
+}
+.brand-name b{display:block;font-weight:600}
+.brand-name small{
+  display:block;font-family:var(--sans);font-size:.68rem;font-weight:500;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--ash);
+}
+.nav{display:flex;align-items:center;gap:calc(var(--u)*4)}
+.nav-links{display:flex;align-items:center;gap:calc(var(--u)*3)}
+.nav-links a{
+  display:inline-flex;align-items:center;min-height:44px;
+  text-decoration:none;font-size:var(--fs-sm);font-weight:500;color:var(--bone);
+  padding:0 2px;position:relative;
+}
+.nav-links a::after{
+  content:"";position:absolute;left:0;right:0;bottom:9px;height:1px;
+  background:var(--tungsten);transform:scaleX(0);transform-origin:left;
+  transition:transform .22s var(--ease);
+}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{flex:none}
+.nav-toggle{
+  display:none;width:48px;height:48px;flex:none;
+  background:transparent;border:1px solid var(--line-dark);border-radius:var(--r-btn);
+  color:var(--bone);cursor:pointer;
+}
+.nav-toggle span,.nav-toggle span::before,.nav-toggle span::after{
+  display:block;width:20px;height:2px;background:currentColor;margin-inline:auto;
+  transition:transform .22s var(--ease),opacity .22s var(--ease);
+}
+.nav-toggle span{position:relative}
+.nav-toggle span::before{content:"";position:absolute;top:-6px}
+.nav-toggle span::after{content:"";position:absolute;top:6px}
+.nav-toggle[aria-expanded="true"] span{background:transparent}
+.nav-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+
+@media (max-width:900px){
+  .nav-toggle{display:grid;place-items:center}
+  .nav{
+    display:none;flex-direction:column;align-items:stretch;
+    position:absolute;left:0;right:0;top:100%;
+    background:var(--room);border-bottom:1px solid var(--line-dark);
+    padding:calc(var(--u)*2) var(--gutter) calc(var(--u)*4);
+    gap:0;
+  }
+  .nav.open{display:flex}
+  .nav-links{flex-direction:column;align-items:stretch;gap:0}
+  .nav-links a{padding:14px 0;border-bottom:1px solid var(--line-dark);min-height:48px;display:flex;align-items:center}
+  .nav-links a::after{display:none}
+  .nav-cta{margin-top:calc(var(--u)*3);width:100%}
+}
+
+/* ============================================================
+   6. HERO — asymmetric 5/7, headline bleeds past the grid once
+   ============================================================ */
+.hero{position:relative;overflow:hidden;padding-block:clamp(44px,7vw,96px) clamp(48px,8vw,104px)}
+/* one light direction for the whole dark half: key from upper left */
+.hero::before{
+  content:"";position:absolute;inset:-20% -10% auto -30%;height:150%;
+  background:radial-gradient(60% 55% at 22% 14%,rgba(242,166,59,.16),rgba(242,166,59,0) 68%);
+  pointer-events:none;
+}
+.hero-grid{
+  display:grid;gap:clamp(32px,5vw,56px);
+  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  align-items:center;
+}
+.hero-copy{min-width:0}
+.hero-status{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:var(--fs-xs);color:var(--ash);margin-bottom:calc(var(--u)*3);
+}
+.hero-status i{
+  width:7px;height:7px;border-radius:50%;background:var(--tungsten);flex:none;
+  box-shadow:0 0 0 4px rgba(242,166,59,.18);
+}
+.hero h1{
+  font-size:var(--fs-hero);
+  font-variation-settings:"SOFT" 34,"WONK" 1;
+  margin-bottom:calc(var(--u)*3);
+}
+/* the single grid break: the headline pushes left of its column */
+@media (min-width:1100px){
+  .hero h1{margin-left:-.5em}
+}
+.h-mask{display:block;overflow:hidden;padding-bottom:.06em}
+.h-mask > span{display:block}
+.hero h1 em{font-style:italic;font-variation-settings:"SOFT" 60,"WONK" 1}
+.hero-sub{font-size:var(--fs-md);line-height:1.5;color:var(--ash);max-width:44ch;margin-bottom:calc(var(--u)*5)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:calc(var(--u)*2);margin-bottom:calc(var(--u)*4)}
+.hero-where{font-size:var(--fs-sm);color:var(--ash)}
+.hero-where b{color:var(--bone);font-weight:500}
+
+.hero-media{min-width:0}
+.hero-frame{
+  position:relative;border-radius:var(--r-frame);overflow:hidden;
+  border:1px solid var(--line-dark);
+  aspect-ratio:16/11;background:var(--room);
+}
+.hero-frame img{width:100%;height:100%;object-fit:cover}
+
+/* film rebate: the marked edge of the strip, under the frame */
+.rebate{
+  display:flex;align-items:center;gap:14px;
+  margin-top:10px;padding:8px 12px;
+  border:1px solid var(--line-dark);border-radius:var(--r-frame);
+  background:var(--room);
+  font-size:.7rem;letter-spacing:.2em;color:var(--ash);
+  text-transform:uppercase;
+}
+.rebate .perf{display:flex;gap:5px;flex:none}
+.rebate .perf i{width:9px;height:13px;border-radius:1.5px;background:rgba(244,239,231,.16)}
+.rebate .now{color:var(--tungsten);font-weight:700}
+.rebate .who{margin-left:auto;letter-spacing:.14em}
+
+/* stacked hero: keep the primary CTA inside the first view on phone and tablet */
+@media (max-width:900px){
+  .hero{padding-block:calc(var(--u)*3) calc(var(--u)*6)}
+  .hero-grid{grid-template-columns:minmax(0,1fr);gap:calc(var(--u)*3)}
+  .hero-media{order:-1}
+  .hero-frame{aspect-ratio:16/9}
+  .hero-status{margin-bottom:calc(var(--u)*2)}
+  .hero h1{margin-bottom:calc(var(--u)*2)}
+  .hero-sub{font-size:var(--fs-base);margin-bottom:calc(var(--u)*3)}
+  .hero-actions{gap:10px;margin-bottom:calc(var(--u)*3)}
+  .rebate{font-size:.64rem;padding:6px 10px}
+}
+@media (max-width:640px){
+  .hero-actions .btn{flex:1 1 100%}
+}
+
+/* ============================================================
+   7. CONTACT SHEET — the signature move
+   ============================================================ */
+.sheet-head{
+  display:flex;flex-wrap:wrap;align-items:flex-end;gap:calc(var(--u)*3);
+  margin-bottom:calc(var(--u)*4);
+}
+.sheet-head h2{font-size:var(--fs-xl);flex:1 1 320px;min-width:0}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.chip{
+  min-height:44px;padding:0 18px;border-radius:var(--r-pill);
+  background:transparent;color:var(--ash);
+  border:1px solid var(--line-dark);
+  font-family:var(--sans);font-size:var(--fs-sm);font-weight:500;cursor:pointer;
+  transition:color .18s var(--ease),border-color .18s var(--ease),background-color .18s var(--ease);
+}
+.chip:hover{color:var(--bone);border-color:var(--bone)}
+.chip[aria-pressed="true"]{background:var(--tungsten);color:var(--void);border-color:var(--tungsten);font-weight:700}
+
+.sheet-body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:calc(var(--u)*3)}
+/* numbered rail: the film edge, not a label */
+.rail{
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:6px 10px 6px 0;border-right:1px solid var(--line-dark);
+  font-size:.68rem;letter-spacing:.18em;color:var(--ash);
+}
+.rail span{display:block;padding-block:4px}
+
+.sheet{
+  display:grid;gap:10px;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  grid-auto-flow:dense;
+}
+.frame{
+  position:relative;min-width:0;
+  grid-column:span 4;aspect-ratio:4/3;
+  border-radius:var(--r-frame);overflow:hidden;
+  border:1px solid var(--line-dark);background:var(--room);
+  padding:0;cursor:pointer;display:block;width:100%;
+  font-family:var(--sans);text-align:left;color:var(--bone);
+}
+.frame.wide{grid-column:span 5;aspect-ratio:3/2}
+.frame.tall{grid-column:span 3;aspect-ratio:3/4}
+.frame.cine{grid-column:span 5;aspect-ratio:16/9}
+.frame img{width:100%;height:100%;object-fit:cover;transition:filter .3s var(--ease),transform .5s var(--ease)}
+.frame:hover img,.frame:focus-visible img{filter:brightness(1.12) contrast(1.04);transform:scale(1.02)}
+
+.frame-meta{
+  position:absolute;inset:auto 0 0 0;
+  padding:26px 14px 11px;
+  background:linear-gradient(to top,rgba(20,16,14,.92),rgba(20,16,14,0));
+  display:flex;align-items:baseline;gap:10px;
+  font-size:var(--fs-xs);
+}
+.frame-meta b{font-weight:600}
+.frame-meta span{color:var(--ash);margin-left:auto;letter-spacing:.12em;text-transform:uppercase;font-size:.66rem}
+
+/* grease-pencil select mark — the ring a photographer draws on a sheet */
+.grease{position:absolute;inset:6%;pointer-events:none;overflow:visible}
+.grease ellipse{
+  fill:none;stroke:var(--tungsten);stroke-width:3;stroke-linecap:round;
+  stroke-dasharray:720;stroke-dashoffset:720;opacity:.9;
+  transition:stroke-dashoffset .55s var(--ease);
+}
+.frame:hover .grease ellipse,.frame:focus-visible .grease ellipse{stroke-dashoffset:0}
+.frame.is-select .grease ellipse{stroke-dashoffset:0}
+
+.sheet-note{margin-top:calc(var(--u)*4);font-size:var(--fs-sm);color:var(--ash)}
+
+@media (max-width:1024px){
+  .sheet{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .frame,.frame.wide,.frame.cine{grid-column:span 6}
+  .frame.tall{grid-column:span 3}
+  .frame{aspect-ratio:3/2}
+}
+@media (max-width:640px){
+  .sheet-body{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .frame,.frame.wide,.frame.cine,.frame.tall{grid-column:span 1;aspect-ratio:4/3}
+}
+
+/* lightbox */
+.lightbox{
+  position:fixed;inset:0;z-index:150;display:none;
+  background:rgba(12,9,8,.95);padding:var(--gutter);
+  align-items:center;justify-content:center;
+}
+.lightbox[open],.lightbox.open{display:flex}
+.lightbox figure{margin:0;max-width:1100px;width:100%}
+.lightbox img{width:100%;max-height:74vh;object-fit:contain;border-radius:var(--r-frame)}
+.lightbox figcaption{margin-top:14px;display:flex;gap:12px;align-items:baseline;font-size:var(--fs-sm);color:var(--ash)}
+.lightbox figcaption b{color:var(--bone)}
+.lb-close{
+  position:absolute;top:16px;right:16px;width:48px;height:48px;
+  background:transparent;border:1px solid var(--line-dark);border-radius:var(--r-btn);
+  color:var(--bone);font-size:1.3rem;cursor:pointer;line-height:1;
+}
+.lb-close:hover{border-color:var(--bone)}
+
+/* ============================================================
+   8. DISCIPLINES — asymmetric editorial rows, three different sizes
+   ============================================================ */
+.disc{display:grid;gap:0;border-top:1px solid var(--line-dark)}
+.disc-row{
+  display:grid;gap:clamp(20px,4vw,48px);
+  grid-template-columns:minmax(0,7fr) minmax(0,5fr);
+  align-items:start;
+  padding-block:clamp(32px,5vw,56px);
+  border-bottom:1px solid var(--line-dark);
+}
+.disc-row:nth-child(even){grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.disc-row:nth-child(even) .disc-copy{order:2}
+.disc-n{
+  font-family:var(--serif);font-size:var(--fs-sm);color:var(--tungsten);
+  display:block;margin-bottom:10px;letter-spacing:.06em;
+}
+.disc-copy h3{font-size:var(--fs-lg);margin-bottom:calc(var(--u)*2)}
+/* size encodes weight: the first row's heading is the biggest */
+.disc-row:first-child .disc-copy h3{font-size:var(--fs-xl)}
+.disc-row:last-child .disc-copy h3{font-size:var(--fs-md)}
+.disc-copy p{color:var(--ash);max-width:52ch}
+.disc-list{
+  display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:calc(var(--u)*3);
+}
+.disc-list li{
+  font-size:var(--fs-xs);color:var(--ash);
+  border:1px solid var(--line-dark);border-radius:var(--r-pill);
+  padding:6px 13px;
+}
+@media (max-width:800px){
+  .disc-row,.disc-row:nth-child(even){grid-template-columns:minmax(0,1fr)}
+  .disc-row:nth-child(even) .disc-copy{order:0}
+}
+
+/* ============================================================
+   9. ABOUT
+   ============================================================ */
+.about{
+  display:grid;gap:clamp(28px,5vw,64px);
+  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  align-items:center;
+}
+.about-portrait{
+  border-radius:var(--r-frame);overflow:hidden;border:1px solid var(--line-light);
+  aspect-ratio:4/5;min-width:0;
+}
+.about-portrait img{width:100%;height:100%;object-fit:cover}
+.about-copy{min-width:0}
+.about-copy h2{font-size:var(--fs-xl);margin-bottom:calc(var(--u)*3)}
+.about-copy p + p{margin-top:calc(var(--u)*2)}
+.about-copy p{color:var(--ink-soft);max-width:58ch}
+.sig{
+  margin-top:calc(var(--u)*4);font-family:var(--serif);
+  font-size:var(--fs-md);font-variation-settings:"SOFT" 70,"WONK" 1;
+  font-style:italic;color:var(--ink);
+}
+@media (max-width:800px){.about{grid-template-columns:minmax(0,1fr)}}
+
+/* ============================================================
+   10. PROCESS
+   ============================================================ */
+.steps{display:grid;gap:0;counter-reset:step}
+.step{
+  display:grid;gap:clamp(12px,3vw,40px);
+  grid-template-columns:auto minmax(0,1fr) minmax(0,1.1fr);
+  align-items:baseline;
+  padding-block:calc(var(--u)*4);
+  border-top:1px solid var(--line-light);
+}
+.step:last-child{border-bottom:1px solid var(--line-light)}
+.step-n{
+  font-family:var(--serif);font-size:var(--fs-lg);color:var(--slate);
+  font-variation-settings:"SOFT" 20,"WONK" 0;min-width:2.2ch;
+}
+.step h3{font-size:var(--fs-md)}
+.step p{color:var(--ink-soft)}
+@media (max-width:700px){
+  .step{grid-template-columns:auto minmax(0,1fr);gap:8px 16px}
+  .step p{grid-column:2}
+}
+
+/* ============================================================
+   11. PRICING
+   ============================================================ */
+.prices{
+  display:grid;gap:clamp(14px,2vw,20px);
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));
+  align-items:start;
+}
+.price{
+  min-width:0;background:var(--paper-2);border:1px solid var(--line-light);
+  border-radius:var(--r-panel);padding:clamp(22px,3vw,32px);
+  display:flex;flex-direction:column;gap:calc(var(--u)*2);
+}
+/* the middle offer carries the weight, not a "popular" badge */
+.price.lead-offer{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.price.lead-offer .price-from,.price.lead-offer p{color:var(--ash)}
+.price.lead-offer .price-list li{border-color:var(--line-dark)}
+.price h3{font-size:var(--fs-md)}
+.price-from{font-size:var(--fs-xs);color:var(--ink-soft);letter-spacing:.04em}
+.price-amt{
+  font-family:var(--serif);font-size:var(--fs-xl);line-height:1;
+  font-variation-settings:"SOFT" 20,"WONK" 0;
+}
+.price > p{color:var(--ink-soft);font-size:var(--fs-sm)}
+.price-list{display:grid;gap:0;margin-top:auto}
+.price-list li{
+  font-size:var(--fs-sm);padding-block:10px;
+  border-top:1px solid var(--line-light);
+}
+.price .btn{margin-top:calc(var(--u)*2);width:100%}
+.price.lead-offer .btn-line{color:var(--paper);border-color:var(--line-dark)}
+.price.lead-offer .btn-line:hover{border-color:var(--paper);background:rgba(244,239,231,.08)}
+.price-foot{margin-top:calc(var(--u)*4);font-size:var(--fs-sm);color:var(--ink-soft);max-width:70ch}
+
+/* ============================================================
+   12. FAQ
+   ============================================================ */
+.faq{display:grid;max-width:900px;border-top:1px solid var(--line-light)}
+.faq details{border-bottom:1px solid var(--line-light)}
+.faq summary{
+  display:flex;align-items:center;gap:16px;
+  padding-block:20px;min-height:44px;cursor:pointer;
+  font-family:var(--serif);font-size:var(--fs-md);font-weight:600;
+  list-style:none;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{
+  content:"";margin-left:auto;flex:none;width:12px;height:12px;
+  border-right:2px solid var(--slate);border-bottom:2px solid var(--slate);
+  transform:rotate(45deg) translateY(-3px);
+  transition:transform .22s var(--ease);
+}
+.faq details[open] summary::after{transform:rotate(-135deg) translateY(-3px)}
+.faq p{padding-bottom:22px;color:var(--ink-soft);max-width:66ch}
+
+/* ============================================================
+   13. CONTACT
+   ============================================================ */
+.contact{
+  display:grid;gap:clamp(32px,5vw,72px);
+  grid-template-columns:minmax(0,5fr) minmax(0,7fr);
+  align-items:start;
+}
+.contact h2{font-size:var(--fs-2xl);margin-bottom:calc(var(--u)*3)}
+.contact-side p{color:var(--ash);max-width:40ch}
+.contact-lines{margin-top:calc(var(--u)*4);display:grid;gap:calc(var(--u)*2)}
+.contact-lines a{
+  display:inline-flex;align-items:center;min-height:44px;
+  text-decoration:none;font-size:var(--fs-md);
+  border-bottom:1px solid var(--line-dark);
+}
+.contact-lines a:hover{border-color:var(--tungsten);color:var(--tungsten)}
+
+.form{display:grid;gap:calc(var(--u)*2.5);min-width:0}
+.field{display:grid;gap:8px;min-width:0}
+.field-row{display:grid;gap:calc(var(--u)*2.5);grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+label{font-size:var(--fs-sm);font-weight:500}
+input,select,textarea{
+  width:100%;min-width:0;min-height:52px;
+  padding:14px 16px;font-family:var(--sans);font-size:var(--fs-base);
+  color:var(--bone);background:var(--room);
+  border:1px solid var(--line-dark);border-radius:var(--r-btn);
+}
+textarea{min-height:140px;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:rgba(244,239,231,.3)}
+input::placeholder,textarea::placeholder{color:#8A7E73}
+select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ash) 50%),linear-gradient(135deg,var(--ash) 50%,transparent 50%);background-position:calc(100% - 22px) 23px,calc(100% - 16px) 23px;background-size:6px 6px,6px 6px;background-repeat:no-repeat}
+.hint{font-size:var(--fs-xs);color:var(--ash)}
+.err{font-size:var(--fs-xs);color:#FFB4A1;min-height:1.2em}
+input[aria-invalid="true"],textarea[aria-invalid="true"]{border-color:#FF9C84}
+.form-note{font-size:var(--fs-xs);color:var(--ash);max-width:48ch}
+.form-ok{
+  padding:16px 18px;border-radius:var(--r-btn);
+  border:1px solid var(--tungsten);background:rgba(242,166,59,.12);
+  color:var(--bone);font-size:var(--fs-sm);
+}
+@media (max-width:860px){.contact{grid-template-columns:minmax(0,1fr)}}
+
+/* ============================================================
+   14. FOOTER
+   ============================================================ */
+.site-footer{border-top:1px solid var(--line-dark);padding-block:calc(var(--u)*6)}
+.footer-in{display:flex;flex-wrap:wrap;gap:calc(var(--u)*3);align-items:center;font-size:var(--fs-sm);color:var(--ash)}
+.footer-in nav{display:flex;flex-wrap:wrap;gap:calc(var(--u)*3);margin-left:auto}
+.footer-in a{text-decoration:none;min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
+.footer-in a:hover{color:var(--bone)}
+
+/* ============================================================
+   15. MOTION
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms !important;animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;scroll-behavior:auto !important;
+  }
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Direct naar de inhoud</a>
 
 <header class="site-header">
-  <div class="container header-inner">
-    <a class="brand" href="index.html">
-      <span class="brand-mark" aria-hidden="true">PvD</span>
-      <span class="brand-text">
-        <strong>Pieter van Doorn</strong>
-        <small>Foto · Video · Web</small>
+  <div class="wrap header-in">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"><span></span></span>
+      <span class="brand-name">
+        <b>Pieter van Doorn</b>
+        <small>Producties</small>
       </span>
     </a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu openen">
       <span aria-hidden="true"></span>
     </button>
     <nav class="nav" id="nav" aria-label="Hoofdnavigatie">
-      <ul class="nav-list">
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="werk.html">Werk</a></li>
-        <li><a href="over-mij.html">Over mij</a></li>
-        <li><a href="tarieven.html">Tarieven</a></li>
+      <ul class="nav-links">
+        <li><a href="#werk">Werk</a></li>
+        <li><a href="#wat">Wat ik maak</a></li>
+        <li><a href="#over">Over Pieter</a></li>
+        <li><a href="#tarieven">Tarieven</a></li>
       </ul>
-      <a class="btn btn-primary nav-cta" href="contact.html">Plan een gesprek</a>
+      <a class="btn btn-key nav-cta" href="#contact">Plan een kennismaking</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
 
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="hero-media">
-      <!-- Vervang hero.svg door een eigen (liggende) foto van minimaal 1920px breed -->
-      <img src="assets/img/hero.svg" alt="Sfeerbeeld uit een reportage van Pieter van Doorn" fetchpriority="high" width="1920" height="1080">
-    </div>
-    <div class="hero-inner">
-      <p class="hero-tag"><span class="dot" aria-hidden="true"></span> Beschikbaar voor opdrachten · Best &amp; omgeving</p>
-      <h1>Beeld dat blijft <em>hangen</em>.</h1>
-      <p class="hero-sub">Ik ben Pieter van Doorn, foto- en videograaf uit Best. Ik leg mensen, merken en momenten vast in Brabant — en bouw de website waarop dat werk tot z'n recht komt.</p>
-      <div class="btn-row">
-        <a class="btn btn-primary" href="werk.html">Bekijk mijn werk</a>
-        <a class="btn btn-ghost" href="contact.html">Plan een gesprek</a>
-      </div>
-      <div class="hero-foot">
-        <ul class="hero-stats">
-          <li><strong>10 jaar</strong><span>achter de camera</span></li>
-          <li><strong>250+</strong><span>reportages</span></li>
-          <li><strong>40+</strong><span>websites gebouwd</span></li>
-        </ul>
-        <a class="scroll-cue" href="#diensten">
-          Scroll verder
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ DIENSTEN ============ -->
-  <section class="section" id="diensten">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Wat ik doe</p>
-        <h2>Drie vakgebieden, één verhaal</h2>
-        <p class="lead">Van een enkele portretsessie tot een compleet merkverhaal met foto, film en website. Alles in eigen beheer, dus alles klopt met elkaar.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <article class="card reveal">
-          <span class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.5"/></svg>
-          </span>
-          <h3>Fotografie</h3>
-          <p class="muted">Natuurlijk licht, echte momenten en beeld waar je jezelf in herkent.</p>
-          <ul>
-            <li>Bruiloften en familiemomenten</li>
-            <li>Bedrijfs- en teamreportages</li>
-            <li>Portret en personal branding</li>
-            <li>Interieur, horeca en vastgoed</li>
-          </ul>
-        </article>
-
-        <article class="card reveal reveal-delay-1">
-          <span class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg>
-          </span>
-          <h3>Videografie</h3>
-          <p class="muted">Films met ritme: sfeer, geluid en montage die je vasthoudt tot de laatste seconde.</p>
-          <ul>
-            <li>Bedrijfsfilms en merkverhalen</li>
-            <li>Trouwfilms en aftermovies</li>
-            <li>Social cuts voor Reels en TikTok</li>
-            <li>Luchtbeelden met drone</li>
-          </ul>
-        </article>
-
-        <article class="card reveal reveal-delay-2">
-          <span class="card-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M2 9h20"/><path d="M6 6.5h.01M9 6.5h.01"/></svg>
-          </span>
-          <h3>Websites</h3>
-          <p class="muted">Snelle, frisse sites die je beeldmateriaal laten schitteren — en klanten laten bellen.</p>
-          <ul>
-            <li>Ontwerp en bouw op maat</li>
-            <li>Razendsnel en mobiel-first</li>
-            <li>Vindbaar in Google (SEO)</li>
-            <li>Hosting en onderhoud</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SECTOREN ============ -->
-  <section class="section-tight">
-    <div class="container">
-      <div class="marquee reveal">
-        <span>Bruiloften</span>
-        <span>Bedrijven</span>
-        <span>Portret</span>
-        <span>Horeca</span>
-        <span>Vastgoed</span>
-        <span>Evenementen</span>
-        <span>Webdesign</span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ UITGELICHT WERK ============ -->
-  <section class="section bg-sand">
-    <div class="container">
-      <div class="section-head reveal" style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:1.5rem;max-width:none;">
-        <div style="max-width:620px;">
-          <p class="eyebrow">Uitgelicht werk</p>
-          <h2>Een greep uit recente opdrachten</h2>
+  <!-- ══════════════ HERO ══════════════ -->
+  <section class="ground-dark hero" id="top">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="hero-status"><i aria-hidden="true"></i> Nog drie data vrij in het najaar</p>
+        <h1>
+          <span class="h-mask"><span>Ik film wat je</span></span>
+          <span class="h-mask"><span>later <em>terug</em></span></span>
+          <span class="h-mask"><span>wil zien.</span></span>
+        </h1>
+        <p class="hero-sub">Pieter van Doorn, 29. Foto en film voor bruiloften, bedrijven en portretten — altijd met een verhaal eronder, nooit een rijtje plaatjes.</p>
+        <div class="hero-actions">
+          <a class="btn btn-key" href="#contact">Plan een kennismaking</a>
+          <a class="btn btn-line" href="#werk">Bekijk het werk</a>
         </div>
-        <a class="link-arrow" href="werk.html">
-          Alle projecten bekijken
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
+        <p class="hero-where">Vanuit <b>Best</b> — in heel Nederland, en daarbuiten als je het vraagt.</p>
       </div>
 
-      <div class="feature-grid reveal">
-        <figure class="gallery-item" style="margin:0;">
-          <button class="tile" type="button"
-                  data-full="assets/img/werk-bruiloft-01.svg"
-                  data-title="Bruiloft Sanne &amp; Tom"
-                  data-meta="Bruiloft · Landgoed bij Best"
-                  data-alt="Bruidspaar tijdens de ceremonie">
-            <img src="assets/img/werk-bruiloft-01.svg" alt="Bruidspaar tijdens de ceremonie" loading="lazy" width="1200" height="800">
-            <span class="tile-meta">
-              <span><strong>Sanne &amp; Tom</strong><span>Bruiloft</span></span>
-              <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3 14 10"/><path d="M3 21l7-7"/></svg></span>
-            </span>
-          </button>
-        </figure>
-        <figure class="gallery-item" style="margin:0;">
-          <button class="tile" type="button"
-                  data-full="assets/img/werk-bedrijf-01.svg"
-                  data-title="Teamreportage installatiebedrijf"
-                  data-meta="Bedrijfsreportage · Eindhoven"
-                  data-alt="Monteurs aan het werk in de werkplaats">
-            <img src="assets/img/werk-bedrijf-01.svg" alt="Monteurs aan het werk in de werkplaats" loading="lazy" width="1200" height="800">
-            <span class="tile-meta">
-              <span><strong>Van der Heijden Techniek</strong><span>Bedrijfsreportage</span></span>
-              <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3 14 10"/><path d="M3 21l7-7"/></svg></span>
-            </span>
-          </button>
-        </figure>
-        <figure class="gallery-item" style="margin:0;">
-          <button class="tile" type="button"
-                  data-full="assets/img/werk-portret-01.svg"
-                  data-title="Personal branding portret"
-                  data-meta="Portret · Studio Best"
-                  data-alt="Portret met natuurlijk zijlicht">
-            <img src="assets/img/werk-portret-01.svg" alt="Portret met natuurlijk zijlicht" loading="lazy" width="900" height="1125">
-            <span class="tile-meta">
-              <span><strong>Personal branding</strong><span>Portret</span></span>
-              <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3 14 10"/><path d="M3 21l7-7"/></svg></span>
-            </span>
-          </button>
-        </figure>
-        <figure class="gallery-item" style="margin:0;">
-          <button class="tile" type="button"
-                  data-full="assets/img/werk-web-01.svg"
-                  data-title="Website Brasserie De Boswachter"
-                  data-meta="Webdesign · Onepager"
-                  data-alt="Ontwerp van een website op laptop en telefoon">
-            <img src="assets/img/werk-web-01.svg" alt="Ontwerp van een website op laptop en telefoon" loading="lazy" width="1200" height="900">
-            <span class="tile-meta">
-              <span><strong>De Boswachter</strong><span>Website</span></span>
-              <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3 14 10"/><path d="M3 21l7-7"/></svg></span>
-            </span>
-          </button>
-        </figure>
-        <figure class="gallery-item" style="margin:0;">
-          <button class="tile" type="button"
-                  data-full="assets/img/werk-video-01.svg"
-                  data-title="Merkfilm familiebedrijf"
-                  data-meta="Video · 2 min merkfilm"
-                  data-alt="Filmstill uit een bedrijfsfilm">
-            <img src="assets/img/werk-video-01.svg" alt="Filmstill uit een bedrijfsfilm" loading="lazy" width="1200" height="675">
-            <span class="tile-meta">
-              <span><strong>Merkfilm familiebedrijf</strong><span>Video</span></span>
-              <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3 14 10"/><path d="M3 21l7-7"/></svg></span>
-            </span>
-          </button>
-        </figure>
+      <div class="hero-media">
+        <div class="hero-frame">
+          <!-- PLAATSHOUDER — vervang door je sterkste liggende foto, min. 1920px breed (.webp) -->
+          <img src="assets/img/hero-frame.svg" alt="Avondlicht valt over een bruidspaar tijdens een reportage van Pieter van Doorn" width="1600" height="1100" fetchpriority="high">
+        </div>
+        <div class="rebate" aria-hidden="true">
+          <span class="perf"><i></i><i></i><i></i></span>
+          <span>24A</span>
+          <span class="now">&#9656; 25</span>
+          <span>26</span>
+          <span class="who">PVD PRODUCTIES</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- ============ WERKWIJZE ============ -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Werkwijze</p>
-        <h2>Zo pakken we het samen aan</h2>
-        <p class="lead">Geen ingewikkeld traject. Vier heldere stappen, van eerste koffie tot oplevering.</p>
+  <!-- ══════════════ CONTACT SHEET ══════════════ -->
+  <section class="ground-dark section" id="werk">
+    <div class="wrap">
+      <div class="sheet-head">
+        <h2>Kies waar je voor komt.</h2>
+        <div class="filters" role="group" aria-label="Filter het werk op soort opdracht">
+          <button class="chip" type="button" aria-pressed="true" data-filter="alles">Alles</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="bruiloft">Bruiloft</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="bedrijf">Bedrijf</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="portret">Portret</button>
+          <button class="chip" type="button" aria-pressed="false" data-filter="video">Video</button>
+        </div>
       </div>
 
+      <div class="sheet-body">
+        <div class="rail" aria-hidden="true">
+          <span>01</span><span>02</span><span>03</span><span>04</span>
+        </div>
+
+        <!-- Elke tegel: vervang de img-src door een echte foto (.webp, ca. 1600px).
+             data-full = het grote beeld in de lightbox. -->
+        <div class="sheet" id="sheet">
+          <button class="frame wide is-select" type="button" data-cat="bruiloft" data-full="assets/img/frame-bruiloft-01.svg" data-title="Nina &amp; Joost — Landgoed Velder" data-meta="Bruiloft · foto">
+            <img src="assets/img/frame-bruiloft-01.svg" alt="Bruidspaar in tegenlicht aan het einde van de middag" width="1200" height="900" loading="lazy">
+            <svg class="grease" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="75" rx="94" ry="69" transform="rotate(-2 100 75)"/></svg>
+            <span class="frame-meta"><b>Nina &amp; Joost</b><span>Bruiloft</span></span>
+          </button>
+
+          <button class="frame tall" type="button" data-cat="portret" data-full="assets/img/frame-portret-01.svg" data-title="Serie personal branding — atelier Eindhoven" data-meta="Portret · foto">
+            <img src="assets/img/frame-portret-01.svg" alt="Portret bij raamlicht in een atelier" width="900" height="1200" loading="lazy">
+            <svg class="grease" viewBox="0 0 150 200" aria-hidden="true"><ellipse cx="75" cy="100" rx="69" ry="94" transform="rotate(2 75 100)"/></svg>
+            <span class="frame-meta"><b>Atelier</b><span>Portret</span></span>
+          </button>
+
+          <button class="frame" type="button" data-cat="bedrijf" data-full="assets/img/frame-bedrijf-01.svg" data-title="Werkvloerreportage — maakbedrijf Brabant" data-meta="Bedrijf · foto">
+            <img src="assets/img/frame-bedrijf-01.svg" alt="Monteur aan het werk in een verlichte werkplaats" width="1200" height="900" loading="lazy">
+            <svg class="grease" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="75" rx="94" ry="69" transform="rotate(-1 100 75)"/></svg>
+            <span class="frame-meta"><b>Op de werkvloer</b><span>Bedrijf</span></span>
+          </button>
+
+          <button class="frame tall" type="button" data-cat="bruiloft" data-full="assets/img/frame-bruiloft-02.svg" data-title="Ochtend van de bruiloft — Sint-Oedenrode" data-meta="Bruiloft · foto">
+            <img src="assets/img/frame-bruiloft-02.svg" alt="Stil moment tijdens het klaarmaken, ochtend van de bruiloft" width="900" height="1200" loading="lazy">
+            <svg class="grease" viewBox="0 0 150 200" aria-hidden="true"><ellipse cx="75" cy="100" rx="69" ry="94" transform="rotate(-2 75 100)"/></svg>
+            <span class="frame-meta"><b>De ochtend</b><span>Bruiloft</span></span>
+          </button>
+
+          <button class="frame cine is-select" type="button" data-cat="video" data-full="assets/img/frame-video-01.svg" data-title="Merkfilm — familiebedrijf, 2:40" data-meta="Video · film">
+            <img src="assets/img/frame-video-01.svg" alt="Filmstill uit een merkfilm, avondlicht in een werkplaats" width="1600" height="900" loading="lazy">
+            <svg class="grease" viewBox="0 0 200 113" aria-hidden="true"><ellipse cx="100" cy="56" rx="94" ry="51" transform="rotate(1 100 56)"/></svg>
+            <span class="frame-meta"><b>Merkfilm · 2:40</b><span>Video</span></span>
+          </button>
+
+          <button class="frame" type="button" data-cat="bruiloft" data-full="assets/img/frame-bruiloft-03.svg" data-title="Feest tot de laatste dans — Boxtel" data-meta="Bruiloft · foto">
+            <img src="assets/img/frame-bruiloft-03.svg" alt="Dansvloer laat op de avond, warm licht" width="1200" height="900" loading="lazy">
+            <svg class="grease" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="75" rx="94" ry="69" transform="rotate(2 100 75)"/></svg>
+            <span class="frame-meta"><b>Laatste dans</b><span>Bruiloft</span></span>
+          </button>
+
+          <button class="frame" type="button" data-cat="bedrijf" data-full="assets/img/frame-bedrijf-02.svg" data-title="Teamportretten — kantoor Den Bosch" data-meta="Bedrijf · foto">
+            <img src="assets/img/frame-bedrijf-02.svg" alt="Teamportret bij daglicht in een kantoor" width="1200" height="900" loading="lazy">
+            <svg class="grease" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="75" rx="94" ry="69" transform="rotate(-2 100 75)"/></svg>
+            <span class="frame-meta"><b>Het team</b><span>Bedrijf</span></span>
+          </button>
+
+          <button class="frame wide" type="button" data-cat="video" data-full="assets/img/frame-video-02.svg" data-title="Aftermovie — festivalzomer" data-meta="Video · film">
+            <img src="assets/img/frame-video-02.svg" alt="Filmstill van een publiek in de avond tijdens een evenement" width="1600" height="900" loading="lazy">
+            <svg class="grease" viewBox="0 0 200 113" aria-hidden="true"><ellipse cx="100" cy="56" rx="94" ry="51" transform="rotate(-1 100 56)"/></svg>
+            <span class="frame-meta"><b>Aftermovie</b><span>Video</span></span>
+          </button>
+
+          <button class="frame tall" type="button" data-cat="portret" data-full="assets/img/frame-portret-02.svg" data-title="Portret buiten — einde van de dag" data-meta="Portret · foto">
+            <img src="assets/img/frame-portret-02.svg" alt="Portret buiten in het laatste licht van de dag" width="900" height="1200" loading="lazy">
+            <svg class="grease" viewBox="0 0 150 200" aria-hidden="true"><ellipse cx="75" cy="100" rx="69" ry="94" transform="rotate(1 75 100)"/></svg>
+            <span class="frame-meta"><b>Laatste licht</b><span>Portret</span></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="sheet-note" id="sheet-note" role="status">Negen selecties uit het afgelopen jaar. Klik een beeld om het groot te zien.</p>
+    </div>
+  </section>
+
+  <!-- ══════════════ WAT IK MAAK ══════════════ -->
+  <section class="ground-dark section" id="wat">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Wat ik maak</h2>
+        <p class="lead">Drie soorten opdrachten. Foto, film, of allebei op dezelfde dag — dan hoef je maar met één iemand af te stemmen.</p>
+      </div>
+
+      <div class="disc">
+        <article class="disc-row">
+          <div class="disc-copy">
+            <span class="disc-n">Rol 01</span>
+            <h3>Bruiloften</h3>
+            <p>Een hele dag mee, van het strijken van het overhemd tot de laatste dans. Ik loop mee in plaats van te regisseren: jullie doen jullie ding, ik zorg dat het er over twintig jaar nog is. Foto, film, of allebei — dan neem ik een tweede hand mee zodat er nooit iets gemist wordt.</p>
+            <ul class="disc-list">
+              <li>Hele of halve dag</li><li>Foto &amp; film samen</li><li>Tweede fotograaf</li><li>Aftermovie binnen 14 dagen</li>
+            </ul>
+          </div>
+          <p class="muted">Gemiddeld lever ik 450 tot 700 bewerkte foto's in een online galerij die je kunt delen met familie. De film is 4 tot 8 minuten, plus een korte versie voor social.</p>
+        </article>
+
+        <article class="disc-row">
+          <div class="disc-copy">
+            <span class="disc-n">Rol 02</span>
+            <h3>Bedrijf &amp; merk</h3>
+            <p>Beeld waarmee je iets kunt: een werkvloerreportage, teamportretten die niet stijf zijn, een merkfilm die uitlegt waarom jullie doen wat jullie doen. Ik kom eerst langs voordat ik de camera pak — anders film je alleen de buitenkant.</p>
+            <ul class="disc-list">
+              <li>Werkvloerreportage</li><li>Teamportretten</li><li>Merk- en bedrijfsfilm</li><li>Social cuts</li><li>Drone</li>
+            </ul>
+          </div>
+          <p class="muted">Levering in web- en drukformaat, met gebruiksrecht voor je eigen kanalen. Vaste klanten plannen meestal twee dagdelen per jaar in.</p>
+        </article>
+
+        <article class="disc-row">
+          <div class="disc-copy">
+            <span class="disc-n">Rol 03</span>
+            <h3>Portret</h3>
+            <p>Een uur, buiten of op locatie, voor personal branding of gewoon omdat er geen fatsoenlijke foto van je bestaat. Ik praat je er doorheen; niemand staat van nature ontspannen voor een lens.</p>
+            <ul class="disc-list">
+              <li>Personal branding</li><li>Familie</li><li>Op locatie</li>
+            </ul>
+          </div>
+          <p class="muted">25 tot 40 bewerkte beelden, binnen een week geleverd.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ PAPER HALF: lezen en beslissen ══════════════ -->
+  <section class="ground-paper section" id="over">
+    <div class="wrap about">
+      <div class="about-portrait">
+        <!-- PLAATSHOUDER — vervang door een echt portret van Pieter (staand, 4:5) -->
+        <img src="assets/img/pieter.svg" alt="Portret van Pieter van Doorn met camera in de hand" width="900" height="1125" loading="lazy">
+      </div>
+      <div class="about-copy">
+        <h2>Ik ben Pieter. Ik vertel graag verhalen.</h2>
+        <p>Negenentwintig, opgegroeid in Brabant, en al sinds mijn zestiende met een camera in de hand. Wat begon met het filmen van vrienden op een skatepark werd een vak — maar de reden is nooit veranderd: ik wil weten hoe iets in elkaar zit, en dat dan laten zien.</p>
+        <p>Daarom vraag ik meer dan de meeste fotografen. Waarom deze plek, wie is die oom achterin, wat maakt dit bedrijf anders dan het bedrijf ernaast. Zonder dat verhaal wordt het een mooie plaat, en daar heb je over vijf jaar niks aan.</p>
+        <p>Op de dag zelf merk je weinig van me. Ik werk met natuurlijk licht waar het kan, blijf uit de weg, en zet je alleen stil als het echt beter wordt. Achteraf krijg je beeld waarin je jezelf herkent — niet iemand die poseert.</p>
+        <p class="sig">— Pieter</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ WERKWIJZE ══════════════ -->
+  <section class="ground-paper section-tight">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Hoe het gaat</h2>
+        <p class="lead">Vier stappen, geen verrassingen achteraf.</p>
+      </div>
       <div class="steps">
-        <article class="step reveal">
-          <p class="step-num">01</p>
-          <h3>Kennismaken</h3>
-          <p>We bellen of drinken koffie in Best. Ik luister naar je verhaal, je planning en je budget — en vertel eerlijk wat ik daarin kan betekenen.</p>
+        <article class="step">
+          <span class="step-n" aria-hidden="true">1</span>
+          <h3>Kennismaking</h3>
+          <p>Een half uur bellen of koffie, vrijblijvend. Ik vraag door op wat je wil en zeg eerlijk of ik de juiste ben.</p>
         </article>
-        <article class="step reveal">
-          <p class="step-num">02</p>
-          <h3>Plan &amp; voorstel</h3>
-          <p>Je krijgt een concreet voorstel: draaidagen, locaties, moodboard en een vaste prijs. Geen verrassingen achteraf.</p>
+        <article class="step">
+          <span class="step-n" aria-hidden="true">2</span>
+          <h3>Voorstel en datum</h3>
+          <p>Binnen twee werkdagen krijg je een voorstel met een vaste prijs. Akkoord? Dan staat de datum vast met een aanbetaling van 25%.</p>
         </article>
-        <article class="step reveal">
-          <p class="step-num">03</p>
-          <h3>Draaidag</h3>
-          <p>Ontspannen op de set. Ik regisseer waar het nodig is en blijf onzichtbaar waar het moet. Jij hoeft alleen jezelf te zijn.</p>
+        <article class="step">
+          <span class="step-n" aria-hidden="true">3</span>
+          <h3>De dag zelf</h3>
+          <p>We lopen vooraf het draaiboek door, zodat ik precies weet waar ik moet staan. Daarna doe jij je ding.</p>
         </article>
-        <article class="step reveal">
-          <p class="step-num">04</p>
-          <h3>Oplevering</h3>
-          <p>Binnen twee weken een online galerij met bewerkte beelden — of een werkende website, klaar om te lanceren.</p>
+        <article class="step">
+          <span class="step-n" aria-hidden="true">4</span>
+          <h3>Levering</h3>
+          <p>Een voorproefje binnen 48 uur. De volledige galerij binnen drie weken, films binnen vier. Alles online, te downloaden en te delen.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ OVER MIJ (teaser) ============ -->
-  <section class="section bg-white">
-    <div class="container split split-40">
-      <div class="media-frame reveal">
-        <img src="assets/img/pieter.svg" alt="Portret van Pieter van Doorn met camera" loading="lazy" width="900" height="1125">
-        <p class="media-badge"><strong>Best, NL</strong><span>Werkgebied: heel Brabant</span></p>
+  <!-- ══════════════ TARIEVEN ══════════════ -->
+  <section class="ground-paper section" id="tarieven">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Wat het kost</h2>
+        <p class="lead">Vaste pakketprijzen, geen uurtje-factuurtje. Je weet vooraf wat je betaalt en wat je krijgt.</p>
       </div>
-      <div class="reveal reveal-delay-1">
-        <p class="eyebrow">Over mij</p>
-        <h2>Nuchtere Brabander met oog voor detail</h2>
-        <p>Tien jaar geleden kocht ik een tweedehands camera om het Brabantse buitengebied te fotograferen. Dat kleine begin groeide uit tot een vak: eerst foto, daarna video, en inmiddels ook de websites waar dat werk op landt.</p>
-        <p>Wat ik het mooist vind? Het moment waarop mensen vergeten dat ik er ben. Dan ontstaan de beelden die je jaren later nog steeds wil laten zien.</p>
-        <ul class="facts" style="margin-block:1.5rem;">
-          <li><span class="k">Gevestigd in</span><span class="v">Best (Noord-Brabant)</span></li>
-          <li><span class="k">Werkgebied</span><span class="v">Brabant &amp; daarbuiten</span></li>
-          <li><span class="k">Levertijd</span><span class="v">Binnen 2 weken</span></li>
-        </ul>
-        <a class="link-arrow" href="over-mij.html">
-          Lees mijn verhaal
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ TARIEVEN (teaser) ============ -->
-  <section class="section bg-sand">
-    <div class="container">
-      <div class="section-head center reveal">
-        <p class="eyebrow">Tarieven</p>
-        <h2>Heldere prijzen, vooraf afgesproken</h2>
-        <p class="lead">Elk pakket is een startpunt. Past het niet precies? Dan maak ik een voorstel op maat.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <article class="price-card reveal">
-          <h3>Fotoreportage</h3>
-          <p class="price-amount">vanaf&nbsp;€395 <small>excl. btw</small></p>
-          <p class="desc">Een uur op locatie, 25 bewerkte foto's in je online galerij.</p>
+      <!-- ⚠ PLAATSHOUDER-BEDRAGEN — marktconforme voorbeelden. Vervang door je eigen tarieven. -->
+      <div class="prices">
+        <article class="price">
+          <h3>Portret</h3>
+          <p class="price-from">vanaf</p>
+          <p class="price-amt">&euro;295</p>
+          <p>Een uur op locatie, voor personal branding of familie.</p>
           <ul class="price-list">
-            <li>Voorgesprek en moodboard</li>
-            <li>Persoonlijke selectie en nabewerking</li>
-            <li>Web- én printformaten</li>
+            <li>1 uur fotografie</li>
+            <li>25–40 bewerkte beelden</li>
+            <li>Online galerij, levering binnen 7 dagen</li>
+            <li>Gebruiksrecht voor eigen kanalen</li>
           </ul>
-          <a class="btn btn-ghost" href="tarieven.html#fotografie">Bekijk pakketten</a>
+          <a class="btn btn-line" href="#contact">Vraag een portret aan</a>
         </article>
 
-        <article class="price-card is-featured reveal reveal-delay-1">
-          <p class="price-badge">Meest gekozen</p>
-          <h3>Videoproductie</h3>
-          <p class="price-amount">vanaf&nbsp;€950 <small>excl. btw</small></p>
-          <p class="desc">Een halve draaidag met een film van 60 tot 90 seconden.</p>
+        <article class="price lead-offer">
+          <h3>Bruiloft</h3>
+          <p class="price-from">vanaf</p>
+          <p class="price-amt">&euro;1.450</p>
+          <p>De hele dag mee, van klaarmaken tot de laatste dans.</p>
           <ul class="price-list">
-            <li>Concept, script en planning</li>
-            <li>Montage, kleur en muziek</li>
-            <li>Losse cuts voor social media</li>
+            <li>Tot 10 uur aanwezig</li>
+            <li>450–700 bewerkte foto's</li>
+            <li>Voorproefje binnen 48 uur</li>
+            <li>Deelbare galerij voor je gasten</li>
+            <li>Film bij te boeken vanaf &euro;895</li>
           </ul>
-          <a class="btn btn-primary" href="tarieven.html#video">Bekijk pakketten</a>
+          <a class="btn btn-key" href="#contact">Check jullie datum</a>
         </article>
 
-        <article class="price-card reveal reveal-delay-2">
-          <h3>Website</h3>
-          <p class="price-amount">vanaf&nbsp;€1.450 <small>excl. btw</small></p>
-          <p class="desc">Een frisse onepager, gebouwd rond jouw beeldmateriaal.</p>
+        <article class="price">
+          <h3>Bedrijf &amp; merk</h3>
+          <p class="price-from">vanaf</p>
+          <p class="price-amt">&euro;695</p>
+          <p>Een dagdeel op de werkvloer, foto of film.</p>
           <ul class="price-list">
-            <li>Ontwerp op maat, geen sjabloon</li>
-            <li>Snel, mobiel-first en toegankelijk</li>
-            <li>Hosting en onderhoud mogelijk</li>
+            <li>4 uur op locatie</li>
+            <li>Reportage, portretten of film</li>
+            <li>Web- én drukformaat</li>
+            <li>Merkfilm op offerte</li>
           </ul>
-          <a class="btn btn-ghost" href="tarieven.html#websites">Bekijk pakketten</a>
+          <a class="btn btn-line" href="#contact">Plan een dagdeel</a>
         </article>
       </div>
+      <p class="price-foot">Prijzen zijn exclusief 21% btw. Binnen 40 km van Best reken ik geen reiskosten, daarbuiten &euro;0,29 per kilometer. Een opdracht die hier niet tussen past? Vertel wat je in gedachten hebt — ik maak een voorstel op maat.</p>
     </div>
   </section>
 
-  <!-- ============ REVIEWS ============ -->
-  <!-- Vervang deze citaten door échte reviews van klanten. -->
-  <section class="section">
-    <div class="container">
-      <div class="section-head reveal">
-        <p class="eyebrow">Ervaringen</p>
-        <h2>Wat opdrachtgevers zeggen</h2>
+  <!-- ══════════════ VRAGEN ══════════════ -->
+  <section class="ground-paper section-tight">
+    <div class="wrap">
+      <div class="s-head">
+        <h2>Vragen die vaak langskomen</h2>
       </div>
-      <div class="grid grid-3">
-        <figure class="quote reveal">
-          <div class="stars" aria-label="5 van de 5 sterren">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-          </div>
-          <blockquote>"Pieter voelde precies aan wanneer hij dichtbij moest komen en wanneer niet. De foto's van onze dag zijn ontzettend echt geworden."</blockquote>
-          <figcaption>
-            <span class="avatar" aria-hidden="true">KN</span>
-            <span><cite>Klantnaam</cite><span>Bruiloft · Best</span></span>
-          </figcaption>
-        </figure>
-
-        <figure class="quote reveal reveal-delay-1">
-          <div class="stars" aria-label="5 van de 5 sterren">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-          </div>
-          <blockquote>"Onze nieuwe site staat vol met zijn eigen beeld. Eén partij voor foto, film én de website — dat scheelt enorm veel gedoe."</blockquote>
-          <figcaption>
-            <span class="avatar" aria-hidden="true">KN</span>
-            <span><cite>Klantnaam</cite><span>Bedrijfsreportage &amp; website</span></span>
-          </figcaption>
-        </figure>
-
-        <figure class="quote reveal reveal-delay-2">
-          <div class="stars" aria-label="5 van de 5 sterren">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.6 7 .9-5 4.9 1.2 7L12 18l-6.2 3.4L7 14.4l-5-4.9 7-.9L12 2Z"/></svg>
-          </div>
-          <blockquote>"Duidelijke prijs, duidelijke planning en netjes op tijd geleverd. Precies wat je wil als ondernemer."</blockquote>
-          <figcaption>
-            <span class="avatar" aria-hidden="true">KN</span>
-            <span><cite>Klantnaam</cite><span>Merkfilm · Eindhoven</span></span>
-          </figcaption>
-        </figure>
+      <div class="faq">
+        <details>
+          <summary>Hoe snel heb ik de foto's?</summary>
+          <p>Een voorproefje van tien tot vijftien beelden staat binnen 48 uur online, zodat je meteen iets kunt delen. De volledige galerij volgt binnen drie weken, films binnen vier. In het hoogseizoen kan het een week uitlopen; dat hoor je dan vooraf, niet achteraf.</p>
+        </details>
+        <details>
+          <summary>Doe je foto en video op dezelfde dag?</summary>
+          <p>Ja, en dat is vaak de beste combinatie. Bij een hele dag neem ik dan een tweede persoon mee: één op foto, één op film. Je stemt nog steeds met één iemand af en het beeld is van dezelfde hand, dus alles past bij elkaar.</p>
+        </details>
+        <details>
+          <summary>Wat als het regent?</summary>
+          <p>Dan gaan we door. Grijs weer geeft zacht, gelijkmatig licht — vaak mooier dan felle zon. Ik heb altijd een paraplu en een plan B voor een binnenlocatie in de buurt.</p>
+        </details>
+        <details>
+          <summary>Krijg ik ook de onbewerkte bestanden?</summary>
+          <p>Nee. De selectie en de bewerking zijn een groot deel van het werk en bepalen hoe het eindresultaat eruitziet. Heb je een specifiek beeld nodig dat niet in de selectie zit, vraag het gewoon — dan bewerk ik dat er alsnog bij.</p>
+        </details>
+        <details>
+          <summary>Hoe ver reis je?</summary>
+          <p>Heel Nederland, en België en Duitsland zonder problemen. Binnen 40 km van Best zit reistijd in de prijs. Verder weg reken ik &euro;0,29 per kilometer, en bij meer dan drie uur enkele reis een overnachting.</p>
+        </details>
+        <details>
+          <summary>Hoe leg ik een datum vast?</summary>
+          <p>Met een akkoord op het voorstel en een aanbetaling van 25%. Daarmee is de datum van jou en plan ik niets anders meer in. De rest betaal je na levering, binnen veertien dagen.</p>
+        </details>
       </div>
     </div>
   </section>
 
-  <!-- ============ CTA ============ -->
-  <section class="cta">
-    <img src="assets/img/cta.svg" alt="" aria-hidden="true" loading="lazy" width="1600" height="700">
-    <div class="container reveal">
-      <p class="eyebrow" style="justify-content:center;color:#8FE0D2;">Aan de slag</p>
-      <h2>Iets moois te vertellen?</h2>
-      <p>Laat weten wat je in gedachten hebt. Binnen één werkdag krijg je antwoord — meestal met een paar ideeën erbij.</p>
-      <div class="btn-row">
-        <a class="btn btn-light" href="contact.html">Neem contact op</a>
-        <a class="btn btn-ghost" href="tel:+31612345678">Bel 06 12 34 56 78</a>
+  <!-- ══════════════ SOCIAL PROOF ══════════════
+       Reviews zijn de sterkste conversiefactor op een pagina als deze, maar ik verzin
+       ze niet voor je. Zet hier drie echte citaten neer (naam + opdracht erbij) en haal
+       de comment-tags weg. Plaats de sectie hier: vlak vóór de laatste CTA.
+
+  <section class="ground-paper section-tight">
+    <div class="wrap">
+      <div class="s-head"><h2>Wat klanten zeggen</h2></div>
+      <div class="prices">
+        <blockquote class="price">
+          <p>«Echt citaat van een echte klant.»</p>
+          <footer class="muted">— Naam, opdracht, maand jaar</footer>
+        </blockquote>
       </div>
     </div>
   </section>
+  ══════════════════════════════════════════════ -->
 
+  <!-- ══════════════ CONTACT ══════════════ -->
+  <section class="ground-dark section" id="contact">
+    <div class="wrap contact">
+      <div class="contact-side">
+        <h2>Zullen we kijken of het klikt?</h2>
+        <p>Een half uur bellen kost je niets en levert altijd iets op — ook als ik uiteindelijk niet de juiste blijk te zijn. Vertel kort wat je van plan bent, dan reageer ik binnen één werkdag.</p>
+        <div class="contact-lines">
+          <!-- ⚠ VERVANG door je echte gegevens -->
+          <a href="mailto:hallo@pietervandoornproducties.nl">hallo@pietervandoornproducties.nl</a>
+          <a href="tel:+31612345678">06 12 34 56 78</a>
+        </div>
+      </div>
+
+      <form class="form" id="contactForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="naam">Je naam</label>
+            <input id="naam" name="naam" type="text" autocomplete="name" required aria-describedby="naam-err">
+            <span class="err" id="naam-err"></span>
+          </div>
+          <div class="field">
+            <label for="email">E-mailadres</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-err">
+            <span class="err" id="email-err"></span>
+          </div>
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="soort">Wat voor opdracht?</label>
+            <select id="soort" name="soort">
+              <option>Bruiloft</option>
+              <option>Bedrijf &amp; merk</option>
+              <option>Portret</option>
+              <option>Video</option>
+              <option>Weet ik nog niet</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="datum">Datum (als je die al hebt)</label>
+            <input id="datum" name="datum" type="date">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="bericht">Waar gaat het over?</label>
+          <textarea id="bericht" name="bericht" required aria-describedby="bericht-hint bericht-err" placeholder="Wat is het voor dag, waar is het, en wat hoop je eraan over te houden?"></textarea>
+          <span class="hint" id="bericht-hint">Hoe concreter, hoe beter ik kan inschatten wat het gaat kosten.</span>
+          <span class="err" id="bericht-err"></span>
+        </div>
+
+        <button class="btn btn-key" type="submit">Verstuur en plan een gesprek</button>
+        <p class="form-note" id="formNote">Je gegevens gebruik ik alleen om te reageren op deze aanvraag.</p>
+      </form>
+    </div>
+  </section>
 </main>
 
-<footer class="site-footer">
-  <div class="container">
-    <div class="footer-grid">
-      <div>
-        <a class="brand" href="index.html" style="margin-bottom:1rem;">
-          <span class="brand-mark" aria-hidden="true">PvD</span>
-          <span class="brand-text"><strong>Pieter van Doorn</strong><small>Foto · Video · Web</small></span>
-        </a>
-        <p>Foto- en videograaf uit Best. Ik maak beeld voor mensen en merken in Brabant, en bouw de websites waarop dat beeld tot leven komt.</p>
-        <div class="socials">
-          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
-          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-11h4v1.5A6 6 0 0 1 16 8Z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
-          <a href="#" aria-label="Vimeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c1.5-1.7 3-2.6 4-2.6 1.2 0 1.9.9 2.2 2.6.4 2.4.7 3.9.9 4.5.4 1.4.9 2.1 1.4 2.1.4 0 1-.6 1.8-1.8.8-1.2 1.2-2.1 1.3-2.7.1-1-.3-1.5-1.2-1.5-.4 0-.9.1-1.3.3.9-2.9 2.6-4.3 5-4.2 1.8.1 2.7 1.3 2.6 3.5-.1 1.7-1.2 4-3.4 6.9-2.2 3-4.1 4.5-5.7 4.5-1 0-1.8-.9-2.4-2.7-.5-1.6-1-3.2-1.5-4.9-.6-1.8-1.2-2.7-1.8-2.7-.2 0-.6.2-1.3.7L3 8Z"/></svg></a>
-        </div>
-      </div>
-
-      <nav aria-label="Footernavigatie">
-        <p class="footer-title">Navigatie</p>
-        <ul class="footer-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="werk.html">Werk</a></li>
-          <li><a href="over-mij.html">Over mij</a></li>
-          <li><a href="tarieven.html">Tarieven</a></li>
-          <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-
-      <div>
-        <p class="footer-title">Contact</p>
-        <ul class="footer-links">
-          <li><a href="mailto:hallo@pietervandoorn.nl">hallo@pietervandoorn.nl</a></li>
-          <li><a href="tel:+31612345678">06 12 34 56 78</a></li>
-          <li>Best, Noord-Brabant</li>
-          <li>ma–za · 09:00–18:00</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-bottom">
-      <p style="margin:0;">© <span data-year>2026</span> Pieter van Doorn · Foto, video &amp; web</p>
-      <p style="margin:0;">Ontworpen en gebouwd in Best</p>
-    </div>
+<footer class="ground-dark site-footer">
+  <div class="wrap footer-in">
+    <p>&copy; <span id="jaar">2026</span> Pieter van Doorn Producties · Best (NL)</p>
+    <nav aria-label="Footer">
+      <a href="#werk">Werk</a>
+      <a href="#tarieven">Tarieven</a>
+      <a href="#contact">Contact</a>
+      <!-- ⚠ Vul je echte social-URL's in, of haal deze links weg -->
+      <a href="https://instagram.com/" rel="me noopener" target="_blank">Instagram</a>
+      <a href="https://vimeo.com/" rel="me noopener" target="_blank">Vimeo</a>
+    </nav>
   </div>
 </footer>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vergrote weergave" aria-hidden="true">
-  <button class="lb-btn lb-close" type="button" aria-label="Sluiten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-  <button class="lb-btn lb-prev" type="button" aria-label="Vorige"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+<!-- lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Beeld groot bekijken" hidden>
+  <button class="lb-close" type="button" id="lbClose" aria-label="Sluiten">&#10005;</button>
   <figure>
-    <img src="" alt="">
-    <figcaption>
-      <strong data-lb-title></strong>
-      <span data-lb-meta></span>
-    </figcaption>
+    <img id="lbImg" src="" alt="">
+    <figcaption><b id="lbTitle"></b><span id="lbMeta"></span></figcaption>
   </figure>
-  <button class="lb-btn lb-next" type="button" aria-label="Volgende"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </div>
 
-<script src="js/main.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  "use strict";
+  var $  = function (s, c) { return (c || document).querySelector(s); };
+  var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
+
+  document.getElementById("jaar").textContent = new Date().getFullYear();
+
+  /* ---------- mobiele navigatie ---------- */
+  var toggle = $(".nav-toggle"), nav = $("#nav");
+  toggle.addEventListener("click", function () {
+    var open = toggle.getAttribute("aria-expanded") === "true";
+    toggle.setAttribute("aria-expanded", String(!open));
+    toggle.setAttribute("aria-label", open ? "Menu openen" : "Menu sluiten");
+    nav.classList.toggle("open", !open);
+  });
+  $$("#nav a").forEach(function (a) {
+    a.addEventListener("click", function () {
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-label", "Menu openen");
+      nav.classList.remove("open");
+    });
+  });
+
+  /* ---------- contactsheet: filteren ---------- */
+  var frames = $$(".frame"), note = $("#sheet-note");
+  $$(".chip").forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      var cat = chip.dataset.filter;
+      $$(".chip").forEach(function (c) { c.setAttribute("aria-pressed", String(c === chip)); });
+      var shown = 0;
+      frames.forEach(function (f) {
+        var match = cat === "alles" || f.dataset.cat === cat;
+        f.hidden = !match;
+        f.style.display = match ? "" : "none";
+        if (match) shown++;
+      });
+      note.textContent = cat === "alles"
+        ? "Negen selecties uit het afgelopen jaar. Klik een beeld om het groot te zien."
+        : shown + (shown === 1 ? " beeld" : " beelden") + " in “" + chip.textContent.trim() + "”. Klik om groot te zien.";
+    });
+  });
+
+  /* ---------- lightbox ---------- */
+  var lb = $("#lightbox"), lbImg = $("#lbImg"), lbTitle = $("#lbTitle"),
+      lbMeta = $("#lbMeta"), lbClose = $("#lbClose"), lastFocus = null;
+
+  function openLb(btn) {
+    lastFocus = btn;
+    lbImg.src = btn.dataset.full;
+    lbImg.alt = btn.querySelector("img").alt;
+    lbTitle.textContent = btn.dataset.title;
+    lbMeta.textContent = btn.dataset.meta;
+    lb.hidden = false;
+    lb.classList.add("open");
+    document.body.style.overflow = "hidden";
+    lbClose.focus();
+  }
+  function closeLb() {
+    lb.classList.remove("open");
+    lb.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocus) lastFocus.focus();
+  }
+  frames.forEach(function (f) { f.addEventListener("click", function () { openLb(f); }); });
+  lbClose.addEventListener("click", closeLb);
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !lb.hidden) closeLb();
+    if (e.key === "Tab" && !lb.hidden) { e.preventDefault(); lbClose.focus(); }
+  });
+
+  /* ---------- contactformulier (valideert; verstuurt nog niet) ---------- */
+  var form = $("#contactForm");
+  function setErr(input, msg) {
+    var box = document.getElementById(input.id + "-err");
+    if (box) box.textContent = msg || "";
+    input.setAttribute("aria-invalid", msg ? "true" : "false");
+    return !msg;
+  }
+  function check(input) {
+    if (!input.value.trim()) return setErr(input, "Dit veld heb ik nodig.");
+    if (input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(input.value))
+      return setErr(input, "Controleer even of dit adres klopt.");
+    return setErr(input, "");
+  }
+  ["naam", "email", "bericht"].forEach(function (id) {
+    var el = document.getElementById(id);
+    el.addEventListener("blur", function () { check(el); });
+  });
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var fields = ["naam", "email", "bericht"].map(function (id) { return document.getElementById(id); });
+    var ok = fields.map(check).every(Boolean);
+    if (!ok) { fields.filter(function (f) { return f.getAttribute("aria-invalid") === "true"; })[0].focus(); return; }
+    var done = document.createElement("p");
+    done.className = "form-ok";
+    done.setAttribute("role", "status");
+    done.textContent = "Dank je. Je bericht staat klaar — koppel het formulier nog aan een mailservice, dan komt het ook echt binnen.";
+    form.replaceChild(done, $("#formNote"));
+    form.querySelector("button[type=submit]").disabled = true;
+  });
+
+  /* ---------- motion ---------- */
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  var mm = gsap.matchMedia();
+
+  mm.add("(prefers-reduced-motion: no-preference)", function () {
+    /* het georkestreerde moment: de belichting van de hero */
+    var tl = gsap.timeline({ defaults: { ease: "power3.out", duration: .8 } });
+    tl.from(".hero h1 .h-mask > span", { yPercent: 112, stagger: .07 })
+      .from(".hero-frame img", { scale: 1.07, opacity: 0, duration: 1.1 }, "<.05")
+      .from(".hero-status", { opacity: 0, duration: .5 }, "<.3")
+      .from(".hero-sub", { y: 14, opacity: 0, duration: .6 }, "-=.55")
+      .from(".hero-actions", { y: 14, opacity: 0, duration: .6 }, "-=.42")
+      .from(".hero-where", { opacity: 0, duration: .5 }, "-=.35")
+      .from(".rebate", { x: -22, opacity: 0, duration: .6 }, "-=.6");
+
+    /* het vel wordt afgedrukt: één ingetogen stagger, alleen hier */
+    gsap.from(".frame", {
+      y: 26, opacity: 0, duration: .55, ease: "power2.out",
+      stagger: { amount: .45 },
+      clearProps: "transform,opacity",
+      scrollTrigger: { trigger: "#sheet", start: "top 78%", once: true }
+    });
+
+    gsap.from(".price", {
+      y: 22, opacity: 0, duration: .5, ease: "power2.out", stagger: .08,
+      clearProps: "transform,opacity",
+      scrollTrigger: { trigger: ".prices", start: "top 82%", once: true }
+    });
+
+    return function () {};
+  });
+
+  window.addEventListener("load", function () { ScrollTrigger.refresh(); });
+})();
+</script>
 </body>
 </html>
